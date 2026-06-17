@@ -4,13 +4,16 @@ const { spawn } = require("child_process");
 const chalk = new (require("chalk").Chalk)();
 const path = require("path");
 const fs = require("fs");
+const package = require("./package.json");
 
 // ====== Package Info ======
 const PKG = {
-  name: "nodel",
-  version: "1.0.0",
-  description: "A beautiful nodemon-like tool with Chalk styling",
+  name: package.name,
+  version: package.version,
+  description: package.description,
 };
+
+console.log(process.env)
 
 // ====== Parse Arguments ======
 const args = process.argv.slice(2);
@@ -39,20 +42,144 @@ const CONFIG = {
   pollInterval: 100,
   usePolling: false, // Set to true for Windows
   watchExtensions: [
-    ".js",
-    ".json",
-    ".mjs",
-    ".cjs",
-    ".ts",
-    ".jsx",
-    ".tsx",
-    ".html",
-    ".css",
-    ".scss",
-    ".less",
-    ".vue",
-    ".svelte",
-  ],
+    ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", // JavaScript/TypeScript
+    ".py", ".pyi", ".pyc", ".pyd", // Python
+    ".rb", ".erb", // Ruby
+    ".php", ".php3", ".php4", ".php5", ".php7", ".phtml", // PHP
+    ".java", ".jsp", ".jspx", // Java
+    ".go", // Golang
+    ".rs", // Rust
+    ".swift", // Swift
+    ".kt", ".kts", // Kotlin
+    ".scala", ".sc", // Scala
+    ".clj", ".cljs", ".cljc", ".edn", // Clojure
+    ".ex", ".exs", // Elixir
+    ".erl", ".hrl", // Erlang
+    ".lua", // Lua
+    ".r", ".rdata", // R
+    ".dart", // Dart
+    ".nim", // Nim
+    ".cr", // Crystal
+    ".zig", // Zig
+    ".v", // Vlang
+    ".fs", ".fsi", ".fsx", ".fsscript", // F#
+    ".cs", ".csx", ".cshtml", // C#
+    ".cpp", ".cc", ".cxx", ".c++", ".h", ".hh", ".hpp", ".hxx", // C/C++
+    ".c", ".h", // C
+    ".m", ".mm", // Objective-C/Objective-C++
+    ".pl", ".pm", ".t", ".pod", // Perl
+    ".tcl", ".tk", // Tcl/Tk
+    ".lisp", ".lsp", ".cl", // Lisp
+    ".ml", ".mli", ".mll", ".mly", // OCaml
+    ".hs", ".lhs", // Haskell
+    ".erl", ".hrl", // Erlang
+    ".sql", ".psql", ".pgsql", // SQL
+    ".d", // D language
+    ".cmake", ".cmake.in", // CMake
+    ".makefile", ".mk", // Makefile
+    ".groovy", ".gvy", ".gy", ".gsh", // Groovy
+    
+    ".html", ".htm", ".shtml", ".xhtml", // HTML
+    ".css", ".scss", ".sass", ".less", ".styl", // CSS
+    ".vue", ".svelte", // Frameworks JS
+    ".htm", ".xhtml", // HTML variants
+    ".xml", ".xsl", ".xslt", ".xsd", ".dtd", // XML
+    ".svg", // SVG
+    ".json", ".jsonc", ".json5", // JSON
+    ".yaml", ".yml", // YAML
+    ".toml", // TOML
+    ".ini", ".cfg", ".conf", ".config", // Config files
+    ".env", // Environment variables
+    ".sh", ".bash", ".zsh", ".fish", // Shell scripts
+    ".ps1", ".psm1", ".psd1", // PowerShell
+    
+    ".twig", // Twig (PHP template)
+    ".jinja", ".jinja2", // Jinja (Python template)
+    ".ejs", // EJS template
+    ".hbs", ".handlebars", // Handlebars
+    ".mustache", // Mustache
+    ".pug", ".jade", // Pug/Jade
+    ".njk", // Nunjucks
+    ".liquid", // Liquid
+    ".md", ".markdown", ".mdown", ".mdx", // Markdown
+    ".asciidoc", ".adoc", // AsciiDoc
+    ".rst", // reStructuredText
+    ".tex", ".latex", // LaTeX
+    ".txt", ".text", // Plain text
+    ".log", // Log files
+    ".csv", ".tsv", // Data files
+    
+    ".rkt", // Racket
+    ".ss", ".scm", // Scheme
+    ".el", // Emacs Lisp
+    ".vim", ".vimplugin", // Vim script
+    ".coffee", // CoffeeScript
+    ".ls", // LiveScript
+    ".pegjs", // PEG.js
+    ".proto", // Protocol Buffers
+    ".thrift", // Thrift
+    ".graphql", ".gql", // GraphQL
+    ".prisma", // Prisma
+    ".tf", ".tfvars", // Terraform
+    ".hcl", // HCL
+    ".dockerfile", ".containerfile", // Docker
+    ".nginx", ".nginx.conf", // Nginx config
+    ".apache", ".htaccess", // Apache config
+    
+    ".babelrc", ".babel.config.js", // Babel
+    ".eslintrc", ".eslintrc.js", ".eslintrc.json", // ESLint
+    ".prettierrc", ".prettierrc.js", ".prettierrc.json", // Prettier
+    ".stylelintrc", // Stylelint
+    ".husky", // Husky
+    ".lintstagedrc", // lint-staged
+    
+    ".xcodeproj", // Xcode
+    ".xcworkspace", // Xcode workspace
+    ".csproj", ".vbproj", ".fsproj", // .NET projects
+    ".sln", // Visual Studio solution
+    ".vcxproj", ".vcxitems", // Visual C++ projects
+    ".cmake", // CMake
+    ".gradle", // Gradle
+    ".mvn", // Maven
+    ".pom.xml", // Maven POM
+    
+    ".sol", // Solidity
+    ".vy", // Vyper
+    ".rs", // Rust (also for blockchain)
+    
+    ".ipynb", // Jupyter Notebook
+    ".rmd", // R Markdown
+    ".qmd", // Quarto
+    ".jl", // Julia
+    
+    ".bat", ".cmd", // Windows batch
+    ".ps1", ".psm1", ".psd1", // PowerShell
+    ".reg", // Registry
+    ".desktop", // Linux desktop entries
+    
+    ".gyp", ".gypi", // GYP (Chromium build)
+    ".gn", ".gni", // GN (Chromium build)
+    ".bzl", // Bazel
+    ".bazel", // Bazel
+    ".skylark", // Skylark
+    ".nix", // Nix
+    ".dhall", // Dhall
+    ".jsonnet", ".libsonnet", // Jsonnet
+    ".cuelang", ".cue", // Cue
+    ".stencil", // Stencil
+    ".kit", // Kit (Front-end framework)
+    
+    // فایل‌های چندرسانه‌ای (برای پروژه‌های خاص)
+    ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", // Images
+    ".mp3", ".wav", ".ogg", ".flac", // Audio
+    ".mp4", ".webm", ".avi", ".mov", // Video
+    ".ttf", ".otf", ".woff", ".woff2", // Fonts
+    
+    // دیتابیس‌ها
+    ".db", ".sqlite", ".sqlite3", // SQLite
+    ".mdb", // Access
+    ".ldf", ".mdf", // SQL Server
+]
 };
 
 // ====== State ======
@@ -209,31 +336,26 @@ if (!finalCmd) {
 function killProcess() {
   return new Promise((resolve) => {
     if (!childProcess) {
-      resolve();
-      return;
+      return resolve();
     }
 
-    const pid = childProcess.pid;
-    logDebug(`Killing process with PID: ${pid}`);
+    const proc = childProcess;
 
-    // Try graceful kill first
-    childProcess.kill("SIGTERM");
+    proc.kill("SIGTERM");
 
-    // Force kill after timeout if still running
     const timeout = setTimeout(() => {
-      if (childProcess) {
-        logWarning("Process not responding, force killing...");
-        childProcess.kill("SIGKILL");
-      }
+      try {
+        proc.kill("SIGKILL");
+      } catch {}
       resolve();
     }, 2000);
 
-    childProcess.on("close", () => {
+    proc.once("close", () => {
       clearTimeout(timeout);
       resolve();
     });
 
-    childProcess.on("error", () => {
+    proc.once("error", () => {
       clearTimeout(timeout);
       resolve();
     });
@@ -262,54 +384,37 @@ function startApp() {
 
 function startNewProcess() {
   restartCount++;
-  logStats();
 
-  // Show command
-  const commandDisplay =
-    finalCmd +
-    (finalAppArgs.length > 0 ? " " + chalk.gray(finalAppArgs.join(" ")) : "");
   logInfo(
     `Starting: ${chalk.white.bold(finalCmd)} ${chalk.gray(finalAppArgs.join(" "))}`,
   );
 
-  // Spawn new process
-  childProcess = spawn(finalCmd, finalAppArgs, {
+  childProcess = spawn(`${finalCmd} ${finalAppArgs.join(" ")}`, [], {
     stdio: "inherit",
     shell: true,
-    env: {
-      ...process.env,
-      NODE_ENV: process.env.NODE_ENV || "development",
-    },
+    env: process.env,
   });
 
-  // Event handlers
-  childProcess.on("error", (err) => {
-    logError(`Failed to start: ${err.message}`);
+  childProcess.once("spawn", () => {
     isRestarting = false;
-
-    // Show helpful error message for common issues
-    if (err.code === "ENOENT") {
-      logError(
-        `Command "${finalCmd}" not found. Make sure it's installed and in your PATH.`,
-      );
-    } else if (err.code === "EACCES") {
-      logError(`Permission denied. Make sure the command is executable.`);
-    }
+    logSuccess("✓ Process started!");
   });
 
-  childProcess.on("close", (code) => {
-    if (code === 0) {
-      logSuccess(`Process exited with code ${chalk.green(code)}`);
-    } else if (code !== null) {
-      logWarning(`Process exited with code ${chalk.yellow(code)}`);
-    }
+  childProcess.once("close", (code) => {
     childProcess = null;
     isRestarting = false;
+
+    if (code === 0) {
+      logSuccess(`Process exited (${code})`);
+    } else {
+      logWarning(`Process exited (${code})`);
+    }
   });
 
-  childProcess.on("spawn", () => {
-    logSuccess(chalk.green.bold("✓ Process started successfully!"));
+  childProcess.once("error", (err) => {
+    childProcess = null;
     isRestarting = false;
+    logError(err.message);
   });
 }
 
@@ -334,9 +439,8 @@ function debouncedRestart(type, filePath) {
 // ====== Watcher Setup ======
 function setupWatcher() {
   const watchPath = path.resolve(CONFIG.watchPath);
+
   logInfo(`Watching: ${chalk.white.bold(watchPath)}`);
-  logDebug(`Ignored patterns: ${CONFIG.ignored.join(", ")}`);
-  logDebug(`Watching extensions: ${CONFIG.watchExtensions.join(", ")}`);
 
   const watcher = chokidar.watch(watchPath, {
     ignored: CONFIG.ignored,
@@ -350,35 +454,40 @@ function setupWatcher() {
     followSymlinks: true,
   });
 
-  // File events
-  watcher
-    .on("add", (filePath) => {
-      const ext = path.extname(filePath);
-      if (!shouldWatchFile(ext)) return;
-      debouncedRestart("add", filePath);
-    })
-    .on("change", (filePath) => {
-      const ext = path.extname(filePath);
-      if (!shouldWatchFile(ext)) return;
-      debouncedRestart("change", filePath);
-    })
-    .on("unlink", (filePath) => {
-      const ext = path.extname(filePath);
-      if (!shouldWatchFile(ext)) return;
-      debouncedRestart("unlink", filePath);
-    })
-    .on("error", (error) => {
-      logError(`Watcher error: ${error.message}`);
-      debouncedRestart();
-    })
-    .on("ready", () => {
-      logSuccess(chalk.green.bold("✓ Watcher is ready!"));
-      console.log("");
-    });
+  watcher.on("all", (event, filePath) => {
+    const ext = path.extname(filePath);
+
+    if (!CONFIG.watchExtensions.includes(ext) && event !== "unlink") {
+      return;
+    }
+
+    logDebug(`Event: ${event} -> ${filePath}`);
+
+    switch (event) {
+      case "add":
+        debouncedRestart("add", filePath);
+        break;
+
+      case "change":
+        debouncedRestart("change", filePath);
+        break;
+
+      case "unlink":
+        debouncedRestart("unlink", filePath);
+        break;
+    }
+  });
+
+  watcher.on("ready", () => {
+    logSuccess("✓ Watcher is ready!");
+  });
+
+  watcher.on("error", (err) => {
+    logError(`Watcher Error: ${err.message}`);
+  });
 
   return watcher;
 }
-
 // ====== File Filter ======
 function shouldWatchFile(ext) {
   return CONFIG.watchExtensions.includes(ext);
